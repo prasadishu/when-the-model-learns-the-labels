@@ -27,19 +27,14 @@ and its Supplementary Material (TRIPOD+AI item 18f).
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp /path/to/NAFLD_CKD_CVD_Indian_v2_all_NAFLD_Yes.xlsx data/      # patient-level data are NOT in this repository
-bash run_all.sh                                                    # ~25 min on one CPU core
+bash run_all.sh            # uses data/NAFLD_analysis_minimal.csv (under 10 minutes on one CPU core; the deep-learning step takes about 6.5 minutes)
 ```
 
-Everything is seeded (`SEED = 42`), uses a single CPU thread and 5-fold stratified cross-validation, so reruns reproduce
-the reported figures exactly on the same library versions (see `requirements.txt`).
+`scripts/06_verify_manuscript.py` is the last step: it compares every headline number in the manuscript (Tables 1-2, Supplementary Tables S6 and S9, deep-learning results, Figure 3 importance shares) with the regenerated files in `results/` and stops with an error on any difference. Figures are written to `figures/` (Figure 1-4, S1-S2).
 
 ## Data
 
-The analysis file is a 1,500-patient single-centre cohort (sheet `NAFLD_Dataset`, variable names in row 3, records from
-row 4). It is **not** redistributed here; access arrangements are described in the manuscript's Data availability statement.
-`NAFLD_US` is "Yes" for every record (all patients have ultrasound-defined NAFLD) and is therefore dropped automatically as a
-constant column, leaving 46 predictors (35 continuous, 11 categorical).
+`data/NAFLD_analysis_minimal.csv` holds only what the pipeline reads: a random study ID, the three outcome labels and 47 candidate predictors (1,500 rows, 51 columns; `data/data_dictionary.csv`). It was built by `scripts/00_prepare_data.py` from the original workbook; all other sheets, columns, notes and the original patient ID were removed. `NAFLD_US` is constant ("Yes") and is dropped automatically, leaving 46 predictors (35 continuous, 11 categorical).
 
 ## CVD staging algorithm (summary)
 

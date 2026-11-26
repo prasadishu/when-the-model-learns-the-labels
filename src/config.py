@@ -4,7 +4,7 @@ import os
 SEED = 42
 N_SPLITS = 5
 N_BOOT = 2000
-DATA_PATH = os.environ.get("NAFLD_DATA", "data/NAFLD_CKD_CVD_Indian_v2_all_NAFLD_Yes.xlsx")
+DATA_PATH = os.environ.get("NAFLD_DATA", "data/NAFLD_analysis_minimal.csv")
 RESULTS_DIR = os.environ.get("NAFLD_RESULTS", "results")
 FIG_DIR = os.environ.get("NAFLD_FIGS", "figures")
 

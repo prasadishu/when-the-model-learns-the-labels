@@ -6,7 +6,11 @@ from . import config as C
 
 
 def load(path=None):
-    df = pd.read_excel(path or C.DATA_PATH, sheet_name=0, header=2)   # row 3 holds variable names
+    path = path or C.DATA_PATH
+    if str(path).lower().endswith(".csv"):
+        df = pd.read_csv(path)                                           # minimal de-identified analysis file
+    else:
+        df = pd.read_excel(path, sheet_name=0, header=2)                 # original workbook: row 3 holds variable names
     assert df.shape[0] == 1500, f"expected 1,500 records, found {df.shape[0]}"
     return df
 
