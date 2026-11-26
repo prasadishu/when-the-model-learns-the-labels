@@ -1,40 +1,218 @@
 {
  "CKD": {
-  "rho": 0.26363636363636367,
-  "p": 0.43344073761161456,
-  "n_features": 11,
-  "top_attention": [
-   "eGFR_mLmin173m2",
-   "Pulse_Rate_bpm",
-   "DBP_mmHg",
-   "Insulin_uIUmL",
-   "Physical_Activity"
-  ],
-  "top_shap": [
-   "eGFR_mLmin173m2",
-   "Serum_Creatinine_mgdL",
-   "DBP_mmHg",
-   "MAP_mmHg",
-   "Statin_Use"
+  "rho_mean": 0.5202430902430903,
+  "rho_min": 0.26363636363636367,
+  "rho_max": 0.7087912087912087,
+  "n_seeds": 5,
+  "per_seed": [
+   {
+    "seed": 0,
+    "rho": 0.26363636363636367,
+    "p": 0.43344073761161456,
+    "n_features": 11,
+    "top_attention": [
+     "eGFR_mLmin173m2",
+     "Pulse_Rate_bpm",
+     "DBP_mmHg",
+     "Insulin_uIUmL",
+     "Physical_Activity"
+    ],
+    "top_shap": [
+     "eGFR_mLmin173m2",
+     "Serum_Creatinine_mgdL",
+     "DBP_mmHg",
+     "MAP_mmHg",
+     "Statin_Use"
+    ]
+   },
+   {
+    "seed": 1,
+    "rho": 0.6454545454545455,
+    "p": 0.03196279932801746,
+    "n_features": 11,
+    "top_attention": [
+     "eGFR_mLmin173m2",
+     "BUN_mgdL",
+     "ESR_mmhr",
+     "Family_Hx_CVD",
+     "AST_UL"
+    ],
+    "top_shap": [
+     "eGFR_mLmin173m2",
+     "Serum_Creatinine_mgdL",
+     "BUN_mgdL",
+     "AST_UL",
+     "Hypertension_Hx"
+    ]
+   },
+   {
+    "seed": 2,
+    "rho": 0.4000000000000001,
+    "p": 0.22286835013352,
+    "n_features": 11,
+    "top_attention": [
+     "Serum_Creatinine_mgdL",
+     "eGFR_mLmin173m2",
+     "Platelet_Count_10e9L",
+     "BMI",
+     "AST_ALT_Ratio"
+    ],
+    "top_shap": [
+     "eGFR_mLmin173m2",
+     "Serum_Creatinine_mgdL",
+     "FIB4_Score",
+     "Diabetes_Hx",
+     "TG_HDL_Ratio"
+    ]
+   },
+   {
+    "seed": 3,
+    "rho": 0.5833333333333334,
+    "p": 0.09918581647988327,
+    "n_features": 9,
+    "top_attention": [
+     "eGFR_mLmin173m2",
+     "HDL_mgdL",
+     "UACR_mgG",
+     "GGT_UL",
+     "ALT_UL"
+    ],
+    "top_shap": [
+     "eGFR_mLmin173m2",
+     "HDL_mgdL",
+     "Weight_kg",
+     "DBP_mmHg",
+     "Serum_Creatinine_mgdL"
+    ]
+   },
+   {
+    "seed": 4,
+    "rho": 0.7087912087912087,
+    "p": 0.006681784135857958,
+    "n_features": 13,
+    "top_attention": [
+     "eGFR_mLmin173m2",
+     "ACE_ARB_Use",
+     "FIB4_Score",
+     "Statin_Use",
+     "MAP_mmHg"
+    ],
+    "top_shap": [
+     "eGFR_mLmin173m2",
+     "Serum_Creatinine_mgdL",
+     "Statin_Use",
+     "ACE_ARB_Use",
+     "Triglycerides_mgdL"
+    ]
+   }
   ]
  },
  "CVD": {
-  "rho": 0.9363636363636365,
-  "p": 2.2082076449177507e-05,
-  "n_features": 11,
-  "top_attention": [
-   "Non_HDL_mgdL",
-   "SBP_mmHg",
-   "Family_Hx_CVD",
-   "Fatty_Liver_Index",
-   "Diabetes_Hx"
-  ],
-  "top_shap": [
-   "Non_HDL_mgdL",
-   "SBP_mmHg",
-   "Diabetes_Hx",
-   "Family_Hx_CVD",
-   "Fatty_Liver_Index"
+  "rho_mean": 0.8371128871128871,
+  "rho_min": 0.7071428571428571,
+  "rho_max": 0.9363636363636365,
+  "n_seeds": 5,
+  "per_seed": [
+   {
+    "seed": 0,
+    "rho": 0.9363636363636365,
+    "p": 2.2082076449177507e-05,
+    "n_features": 11,
+    "top_attention": [
+     "Non_HDL_mgdL",
+     "SBP_mmHg",
+     "Family_Hx_CVD",
+     "Fatty_Liver_Index",
+     "Diabetes_Hx"
+    ],
+    "top_shap": [
+     "Non_HDL_mgdL",
+     "SBP_mmHg",
+     "Diabetes_Hx",
+     "Family_Hx_CVD",
+     "Fatty_Liver_Index"
+    ]
+   },
+   {
+    "seed": 1,
+    "rho": 0.7071428571428571,
+    "p": 0.0031954812582450603,
+    "n_features": 15,
+    "top_attention": [
+     "Serum_Creatinine_mgdL",
+     "Platelet_Count_10e9L",
+     "SBP_mmHg",
+     "Smoking_Status",
+     "Triglycerides_mgdL"
+    ],
+    "top_shap": [
+     "Serum_Creatinine_mgdL",
+     "SBP_mmHg",
+     "Triglycerides_mgdL",
+     "Smoking_Status",
+     "Platelet_Count_10e9L"
+    ]
+   },
+   {
+    "seed": 2,
+    "rho": 0.7692307692307694,
+    "p": 0.0034464502618274497,
+    "n_features": 12,
+    "top_attention": [
+     "TG_HDL_Ratio",
+     "HbA1c_pct",
+     "Non_HDL_mgdL",
+     "BUN_mgdL",
+     "Age"
+    ],
+    "top_shap": [
+     "TG_HDL_Ratio",
+     "HbA1c_pct",
+     "Non_HDL_mgdL",
+     "Total_Cholesterol_mgdL",
+     "BUN_mgdL"
+    ]
+   },
+   {
+    "seed": 3,
+    "rho": 0.8637362637362638,
+    "p": 6.846377605646036e-05,
+    "n_features": 14,
+    "top_attention": [
+     "Smoking_Status",
+     "Weight_kg",
+     "Triglycerides_mgdL",
+     "HbA1c_pct",
+     "Platelet_Count_10e9L"
+    ],
+    "top_shap": [
+     "Weight_kg",
+     "Smoking_Status",
+     "Triglycerides_mgdL",
+     "HbA1c_pct",
+     "Platelet_Count_10e9L"
+    ]
+   },
+   {
+    "seed": 4,
+    "rho": 0.9090909090909092,
+    "p": 4.191044653034231e-05,
+    "n_features": 12,
+    "top_attention": [
+     "DBP_mmHg",
+     "Pulse_Pressure_mmHg",
+     "Non_HDL_mgdL",
+     "Fasting_Glucose_mgdL",
+     "Age"
+    ],
+    "top_shap": [
+     "Pulse_Pressure_mmHg",
+     "Non_HDL_mgdL",
+     "DBP_mmHg",
+     "Fasting_Glucose_mgdL",
+     "Triglycerides_mgdL"
+    ]
+   }
   ]
  }
 }

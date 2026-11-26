@@ -15,9 +15,23 @@ for v,e in zip(t2.auc,[0.876,0.878,0.519,0.861,0.586,0.819,0.655]): chk("Table 2
 s6 = pd.read_csv(f"{R}/tableS6_calibration.csv"); f=s6[s6.panel=="full"].set_index("outcome")
 for o,(b,sl,ic) in {"CKD":(0.042,0.83,-0.018),"CVD":(0.088,1.79,0.009)}.items():
     chk(f"S6 {o} Brier", f.loc[o,"brier"], b); chk(f"S6 {o} slope", f.loc[o,"slope"], sl, 2); chk(f"S6 {o} intercept", f.loc[o,"intercept"], ic)
+# Deep-learning rows are seed-averaged (5 seeds) and are NOT bit-reproducible across hardware/library builds:
+# checked within max(0.005, 1.5 x seed-to-seed SD) of the manuscript value. Everything else above/below is checked exactly.
+def chk_tol(name, val, exp, seed_sd, nd=3):
+    tol = max(0.005, 1.5 * seed_sd); ok = abs(float(val) - exp) <= tol
+    print(("OK   " if ok else "FAIL ") + f"{name}: output {round(float(val), nd)} manuscript {exp} (tolerance +/-{tol:.3f})")
+    if not ok: bad.append(name)
 dl = pd.read_csv(f"{R}/04_deep_learning.csv").set_index("model")
-for m,(a,b) in {"DT-XTabNet lambda=0.50":(0.989,0.729),"DT-XTabNet lambda=0.00":(0.988,0.747),"Two independent TabNets":(0.989,0.718),"Shared-Trunk TabNet":(0.989,0.754),"Shared-Bottom MLP":(0.984,0.946)}.items():
-    chk(f"DL {m} CKD", dl.loc[m,"ckd_auc"], a); chk(f"DL {m} CVD", dl.loc[m,"cvd_auc"], b)
+exp_dl = {"DT-XTabNet lambda=0.50": (0.988, 0.729, 0.0020, 0.0080), "DT-XTabNet lambda=0.00": (0.987, 0.744, 0.0018, 0.0109),
+          "Two independent TabNets": (0.988, 0.753, 0.0006, 0.0231), "Shared-Trunk TabNet": (0.989, 0.743, 0.0004, 0.0139),
+          "Shared-Bottom MLP": (0.984, 0.945, 0.0008, 0.0011)}
+assert (dl.n_seeds == 5).all(), "deep-learning results must be the five-seed averages (DL_SEEDS=5)"
+for m, (a, b, sa, sb) in exp_dl.items():
+    chk_tol(f"DL {m} CKD", dl.loc[m, "ckd_auc"], a, sa); chk_tol(f"DL {m} CVD", dl.loc[m, "cvd_auc"], b, sb)
+chk_tol("DL attention cosine lambda=0", dl.loc["DT-XTabNet lambda=0.00", "attention_cosine"], 0.162, 0.02)
+chk_tol("DL attention cosine lambda=0.50", dl.loc["DT-XTabNet lambda=0.50", "attention_cosine"], 0.021, 0.01)
+sv = json.load(open(f"{R}/04_attention_vs_shap.json"))
+chk_tol("Attention-vs-SHAP rho CKD (seed mean)", sv["CKD"]["rho_mean"], 0.52, 0.10); chk_tol("Attention-vs-SHAP rho CVD (seed mean)", sv["CVD"]["rho_mean"], 0.84, 0.10)
 imp = json.load(open(f"{R}/figure3_importances.json"))["CVD"]
 chk("Fig 3 non-overlap importance share", sum(imp[k] for k in ["HOMA_IR","ALT_UL","AST_UL","GGT_UL"]), 0.048)
 chk("Fig 3 waist importance", imp["Waist_Circ_cm"], 0.010); chk("Fig 3 sex importance", imp["Sex=Female"]+imp["Sex=Male"], 0.004)
