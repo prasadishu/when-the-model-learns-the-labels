@@ -27,8 +27,14 @@ and its Supplementary Material (TRIPOD+AI item 18f).
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-bash run_all.sh            # uses data/NAFLD_analysis_minimal.csv (under 10 minutes on one CPU core; the deep-learning step takes about 6.5 minutes)
+bash run_all.sh            # uses data/NAFLD_analysis_minimal.csv (about 35 minutes on one CPU core: the classical models and statistics take about 3 minutes, the five-seed deep-learning step about 26 minutes)
 ```
+
+### Reproducibility notes
+
+- Classical models, statistics and figures are deterministic: every number in Tables 1-2 and Supplementary Tables S1, S3-S6, S9 is reproduced exactly.
+- Deep-learning results are **means over five independent training seeds** (`DL_SEEDS=5` in `src/config.py`; folds are fixed). Neural-network training is not bit-reproducible across hardware, Python and library builds, so `06_verify_manuscript.py` checks these rows within max(0.005, 1.5 x seed-to-seed SD) of the manuscript values; seed-to-seed SDs are in `results/04_deep_learning.csv` and per-seed values in `results/04_deep_learning_per_seed.csv`.
+- Tested with Python 3.12 (reference run) and 3.14 (single-seed run; neural single-seed values differed by up to 0.02 AUC, as expected).
 
 `scripts/06_verify_manuscript.py` is the last step: it compares every headline number in the manuscript (Tables 1-2, Supplementary Tables S6 and S9, deep-learning results, Figure 3 importance shares) with the regenerated files in `results/` and stops with an error on any difference. Figures are written to `figures/` (Figure 1-4, S1-S2).
 
