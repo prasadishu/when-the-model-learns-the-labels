@@ -1,0 +1,4 @@
+data/NAFLD_cohort_data.csv
+data/*.xlsx
+__pycache__/
+.venv/

@@ -5,7 +5,7 @@ SEED = 42
 N_SPLITS = 5
 N_BOOT = 2000
 DL_SEEDS = 5                              # independent training seeds for every deep-learning configuration
-DATA_PATH = os.environ.get("NAFLD_DATA", "data/NAFLD_analysis_minimal.csv")
+DATA_PATH = os.environ.get("NAFLD_DATA", "data/NAFLD_cohort_data.csv")
 RESULTS_DIR = os.environ.get("NAFLD_RESULTS", "results")
 FIG_DIR = os.environ.get("NAFLD_FIGS", "figures")
 

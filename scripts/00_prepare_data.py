@@ -1,4 +1,4 @@
-"""Create the minimal, de-identified analysis file for journal data access.
+"""Create the de-identified analysis file (data/NAFLD_cohort_data.csv) for journal data access.
 Usage: python scripts/00_prepare_data.py path/to/original.xlsx
 Keeps only: a random study ID, the three outcome labels and the 47 candidate predictors used by the pipeline.
 Drops every other sheet, column, note, date or free-text field, and replaces Patient_ID by a study ID."""
